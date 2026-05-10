@@ -1,0 +1,16 @@
+{
+  "name": "WalletFlow",
+  "short_name": "WalletFlow",
+  "description": "A calm personal finance dashboard.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F6F0E8",
+  "theme_color": "#4F7CFF",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

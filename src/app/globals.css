@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 38 48% 94%;
+  --foreground: 230 24% 13%;
+  --card: 42 45% 97%;
+  --card-foreground: 230 24% 13%;
+  --popover: 42 45% 97%;
+  --popover-foreground: 230 24% 13%;
+  --primary: 225 100% 65%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 228 42% 92%;
+  --secondary-foreground: 230 24% 16%;
+  --muted: 37 32% 89%;
+  --muted-foreground: 230 12% 43%;
+  --accent: 162 51% 52%;
+  --accent-foreground: 230 24% 13%;
+  --destructive: 0 100% 74%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 32 24% 82%;
+  --input: 32 24% 82%;
+  --ring: 225 100% 65%;
+}
+
+.dark {
+  --background: 232 24% 9%;
+  --foreground: 42 38% 94%;
+  --card: 232 20% 13%;
+  --card-foreground: 42 38% 94%;
+  --popover: 232 20% 13%;
+  --popover-foreground: 42 38% 94%;
+  --primary: 225 100% 67%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 230 18% 20%;
+  --secondary-foreground: 42 38% 94%;
+  --muted: 230 18% 18%;
+  --muted-foreground: 42 16% 72%;
+  --accent: 162 51% 52%;
+  --accent-foreground: 232 24% 9%;
+  --destructive: 0 88% 70%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 230 18% 24%;
+  --input: 230 18% 24%;
+  --ring: 225 100% 67%;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(79, 124, 255, 0.08), transparent 32rem),
+    hsl(var(--background));
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+button,
+a,
+input {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: hsl(var(--primary) / 0.18);
+}
