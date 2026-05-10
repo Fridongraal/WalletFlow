@@ -1,15 +1,18 @@
+"use client";
+
 import { CheckCircle2, CircleAlert, CircleGauge } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import { useExpenseStore } from "@/store/expense-store";
 
 export function TrafficLight() {
-  const remainingBudget = 0.63;
+  const remainingBudget = useExpenseStore((state) => state.data?.summary.flexibleBudgetRemainingRatio ?? 1);
   const state = remainingBudget > 0.45 ? "blue" : remainingBudget > 0.18 ? "yellow" : "red";
 
   const copy = {
     blue: {
       icon: CheckCircle2,
       title: "You are cruising",
-      body: "63% of flexible budget is still available.",
+      body: `${Math.round(remainingBudget * 100)}% of flexible budget is still available.`,
       className: "bg-primary/12 text-primary"
     },
     yellow: {

@@ -1,6 +1,8 @@
+"use client";
+
 import { Lightbulb, Sparkles, TrendingUp } from "lucide-react";
-import { generateInsights } from "@/lib/insights";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useExpenseStore } from "@/store/expense-store";
 
 const toneClasses = {
   blue: "bg-primary/12 text-primary",
@@ -10,7 +12,7 @@ const toneClasses = {
 };
 
 export function Insights() {
-  const insights = generateInsights();
+  const insights = useExpenseStore((state) => state.data?.insights ?? []);
 
   return (
     <section className="space-y-4">

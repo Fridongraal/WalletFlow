@@ -5,11 +5,14 @@ import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import { formatCurrency } from "@/lib/format";
 import { useCountUp } from "@/hooks/use-count-up";
+import { useExpenseStore } from "@/store/expense-store";
 
 export function FinanceHeroCard() {
-  const income = useCountUp(4200);
-  const expenses = useCountUp(1518);
-  const balance = useCountUp(2682);
+  const summary = useExpenseStore((state) => state.data?.summary);
+  const income = useCountUp(summary?.income ?? 0);
+  const expenses = useCountUp(summary?.expenses ?? 0);
+  const balance = useCountUp(summary?.balance ?? 0);
+  const change = summary?.expenseChangePercent ?? 0;
 
   return (
     <Card className="overflow-hidden border-primary/20 bg-primary text-primary-foreground">
@@ -23,7 +26,9 @@ export function FinanceHeroCard() {
             </div>
             <p className="mt-4 text-5xl font-bold tracking-normal sm:text-6xl">{formatCurrency(balance)}</p>
             <p className="mt-3 max-w-xl text-sm text-primary-foreground/80">
-              You are 12% ahead of last month with a softer daily spend rhythm.
+              {change <= 0
+                ? `You are spending ${Math.abs(change)}% less than last month with a softer daily rhythm.`
+                : `Expenses are ${change}% above last month. A small adjustment keeps the month calm.`}
             </p>
           </div>
           <div className="grid grid-cols-2 gap-3 sm:min-w-80">

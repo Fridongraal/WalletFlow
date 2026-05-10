@@ -2,10 +2,12 @@
 
 import { Cell, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { categories, heatmap, monthlySeries } from "@/data/demo";
 import { formatCurrency } from "@/lib/format";
+import { useExpenseStore } from "@/store/expense-store";
 
 export function SpendingDonut() {
+  const categories = useExpenseStore((state) => state.data?.categories.filter((category) => category.type === "EXPENSE" && category.amount > 0) ?? []);
+
   return (
     <Card>
       <CardHeader>
@@ -15,7 +17,7 @@ export function SpendingDonut() {
         <div className="h-64">
           <ResponsiveContainer>
             <PieChart>
-              <Pie data={categories} innerRadius={64} outerRadius={92} paddingAngle={3} dataKey="amount" nameKey="name">
+              <Pie data={categories.length ? categories : [{ id: "empty", name: "No expenses yet", amount: 1, color: "#D8D0C5" }]} innerRadius={64} outerRadius={92} paddingAngle={3} dataKey="amount" nameKey="name">
                 {categories.map((entry) => (
                   <Cell key={entry.id} fill={entry.color} />
                 ))}
@@ -38,6 +40,8 @@ export function SpendingDonut() {
 }
 
 export function MonthlyComparison() {
+  const monthlySeries = useExpenseStore((state) => state.data?.monthlySeries ?? []);
+
   return (
     <Card>
       <CardHeader>
@@ -61,6 +65,8 @@ export function MonthlyComparison() {
 }
 
 export function SpendingHeatmap() {
+  const heatmap = useExpenseStore((state) => state.data?.heatmap ?? []);
+
   return (
     <Card>
       <CardHeader>

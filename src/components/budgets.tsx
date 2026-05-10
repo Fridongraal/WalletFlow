@@ -1,9 +1,13 @@
-import { budgets } from "@/data/demo";
+"use client";
+
 import { formatCurrency } from "@/lib/format";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
+import { useExpenseStore } from "@/store/expense-store";
 
 export function Budgets() {
+  const budgets = useExpenseStore((state) => state.data?.budgets ?? []);
+
   return (
     <section id="budgets" className="space-y-4">
       <div>

@@ -3,20 +3,22 @@
 import { motion } from "framer-motion";
 import { Search, SlidersHorizontal } from "lucide-react";
 import { useMemo, useState } from "react";
-import { transactions } from "@/data/demo";
 import { formatCurrency, formatShortDate } from "@/lib/format";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { getIcon } from "@/lib/category-icons";
+import { useExpenseStore } from "@/store/expense-store";
 
 export function History() {
   const [query, setQuery] = useState("");
+  const transactions = useExpenseStore((state) => state.data?.transactions ?? []);
   const filtered = useMemo(
     () =>
       transactions.filter((transaction) =>
         `${transaction.category} ${transaction.merchant} ${transaction.note}`.toLowerCase().includes(query.toLowerCase())
       ),
-    [query]
+    [query, transactions]
   );
 
   return (
@@ -41,7 +43,7 @@ export function History() {
           </div>
           <div className="space-y-3">
             {filtered.slice(0, 6).map((transaction, index) => {
-              const Icon = transaction.icon;
+              const Icon = getIcon(transaction.icon);
               return (
                 <motion.div
                   key={transaction.id}

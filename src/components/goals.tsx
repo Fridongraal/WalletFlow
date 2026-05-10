@@ -1,10 +1,15 @@
+"use client";
+
 import { differenceInCalendarDays } from "date-fns";
-import { goals } from "@/data/demo";
 import { formatCurrency } from "@/lib/format";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
+import { getIcon } from "@/lib/category-icons";
+import { useExpenseStore } from "@/store/expense-store";
 
 export function Goals() {
+  const goals = useExpenseStore((state) => state.data?.goals ?? []);
+
   return (
     <section id="goals" className="space-y-4">
       <div>
@@ -13,9 +18,9 @@ export function Goals() {
       </div>
       <div className="grid gap-4 md:grid-cols-3">
         {goals.map((goal) => {
-          const Icon = goal.icon;
+          const Icon = getIcon(goal.icon);
           const progress = (goal.current / goal.target) * 100;
-          const daysLeft = differenceInCalendarDays(new Date(`2026 ${goal.date}`), new Date("2026-05-10"));
+          const daysLeft = differenceInCalendarDays(new Date(goal.date), new Date());
           return (
             <Card key={goal.name}>
               <CardHeader>
